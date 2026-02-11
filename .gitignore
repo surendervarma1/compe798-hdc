@@ -9,3 +9,16 @@ __pycache__/
 /results/
 /*_seq_*/
 /*_seq_*_buffer/
+
+# python cache
+__pycache__/
+*.pyc
+
+# local virtual env
+.venv/
+
+# downloaded datasets (top-level)
+datasets/
+
+# backups
+tools_backup_*/
