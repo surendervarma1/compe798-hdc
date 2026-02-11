@@ -1,0 +1,11 @@
+# python cache
+__pycache__/
+*.pyc
+
+# downloaded datasets (top-level only)
+ /datasets/
+
+# outputs
+/results/
+/*_seq_*/
+/*_seq_*_buffer/
