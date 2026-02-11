@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 
 class HDCProjector(nn.Module):
-    """Random projection latent -> hypervector, then sign -> bipolar {-1,+1}."""
     def __init__(self, latent_dim: int, hdc_dim: int, seed: int = 1):
         super().__init__()
         gen = torch.Generator(device="cpu")
