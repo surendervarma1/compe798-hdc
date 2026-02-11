@@ -87,9 +87,9 @@ for c in range(out_classes):
     accuracy, _ = test(all_valid_loader, model, device, criterion)
     print("   - Overall Accuracy = {:.2f}\n\n".format(accuracy))
             
-train_accuracy, _ = test(all_train_loader, best_model, device, criterion)
-valid_accuracy, _ = test(all_valid_loader, best_model, device, criterion)
-test_accuracy, _ = test(all_test_loader, best_model, device, criterion)
+train_accuracy, _ = test(all_train_loader, model, device, criterion)
+valid_accuracy, _ = test(all_valid_loader, model, device, criterion)
+test_accuracy, _ = test(all_test_loader, model, device, criterion)
 
 torch.save({"training_epochs": args.epochs, "weights": model.state_dict(), 
             "train_accuracy": train_accuracy, "valid_accuracy": valid_accuracy, "test_accuracy": test_accuracy}, 
