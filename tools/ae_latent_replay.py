@@ -120,7 +120,7 @@ def main():
     c, h, w = infer_img_shape(train_loader)
     ae = ConvAutoEncoder(in_channels=in_ch, latent_dim=args.ae_latent_dim, img_hw=(h, w)).to(device)
 
-    ae_path = f"{args.checkpoint}_ae.pt"
+    ae_path = f"{args.checkpoint}_{args.dataset}_L{args.ae_latent_dim}_ae.pt"
     ensure_dir(os.path.dirname(ae_path))
     if os.path.exists(ae_path):
         ae.load_state_dict(torch.load(ae_path, map_location=device))
