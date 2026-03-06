@@ -51,7 +51,6 @@ def main():
     x_hat = ae.decode(z)
     print("Encode:", tuple(x.shape), "->", tuple(z.shape))
     print("Decode:", tuple(z.shape), "->", tuple(x_hat.shape))
-    print("OK: AE works. Next: Step 3")
 
 if __name__ == "__main__":
     main()
