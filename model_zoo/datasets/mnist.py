@@ -36,7 +36,7 @@ def random_split(dataset, lengths, generator=None):
 
 
 def get_dataset(train=True, root=os.path.join("datasets", "mnist")):
-    return MNIST(root, train=train, download=True, transform=apply_transform(train)  )
+    return MNIST(root, train=train, download=True, transform=apply_transform(train), target_transform=lambda y: torch.tensor(y, dtype=torch.int64)  )
 
 
 def get_dataset_subset(C, N, train=True, root=os.path.join("datasets", "mnist"), seed=None):

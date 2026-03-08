@@ -37,7 +37,7 @@ def random_split(dataset, lengths, generator=None):
 
 
 def get_dataset(train=True, root=os.path.join("datasets", "cifar100")):
-    return CIFAR100(root, train=train, download=True, transform=apply_transform(train))
+    return CIFAR100(root, train=train, download=True, transform=apply_transform(train), target_transform=lambda y: torch.tensor(y, dtype=torch.int64))
 
 
 def get_dataset_subset(C, N, train=True, root=os.path.join("datasets", "cifar100"), seed=None):

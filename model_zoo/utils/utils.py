@@ -10,12 +10,11 @@ from torch import nn
 import model_zoo.models as models
 
 
-__all__ = ['train', 'test']
+__all__ = ['train', 'test', 'train_ae', 'test_mse']
 
 
 def train(train_loader, model, criterion, optimizer, device):
     model.train()
-    start = perf_counter()
     for batch_idx, (data, target) in enumerate(train_loader):
         data, target = data.to(device), target.to(device)
         optimizer.zero_grad()
@@ -55,3 +54,27 @@ def test(test_loader, model, device, criterion=None):
         test_loss /= len(test_loader.sampler)
         return top1_acc, test_loss
     return top1_acc, top5_acc
+
+
+
+def train_ae(train_loader, model, criterion, optimizier, device):
+    model.train()
+    for x, _ in train_loader:
+        x = x.to(device)
+        optimizier.zero_grad()
+        loss = criterion(model(x), x)
+        loss.backward()
+        optimizier.step()
+
+
+@torch.no_grad()
+def test_mse(test_loader, model, device):
+    model.eval()
+    loss_fn = nn.MSELoss(reduction="mean")
+    total = 0.0
+    n = 0
+    for x, _ in test_loader:
+        x = x.to(device)
+        total += float(loss_fn(model(x), x).item())
+        n += 1
+    return total / max(1, n)

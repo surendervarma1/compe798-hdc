@@ -36,33 +36,4 @@ class ConvAE(nn.Module):
         return self.decode(self.encode(x))
 
 
-def train_ae(ae: ConvAE, loader, device, epochs: int = 20, lr: float = 1e-3) -> None:
-    ae.train()
-    opt = torch.optim.Adam(ae.parameters(), lr=lr)
-    loss_fn = nn.MSELoss()
 
-    for ep in range(1, epochs + 1):
-        total = 0.0
-        n = 0
-        for x, _ in loader:
-            x = x.to(device)
-            opt.zero_grad(set_to_none=True)
-            loss = loss_fn(ae(x), x)
-            loss.backward()
-            opt.step()
-            total += float(loss.item())
-            n += 1
-        print(f"[AE] ep {ep:02d}/{epochs} recon_loss={total/max(1,n):.6f}")
-
-
-@torch.no_grad()
-def recon_mse(ae: ConvAE, loader, device) -> float:
-    ae.eval()
-    loss_fn = nn.MSELoss(reduction="mean")
-    total = 0.0
-    n = 0
-    for x, _ in loader:
-        x = x.to(device)
-        total += float(loss_fn(ae(x), x).item())
-        n += 1
-    return total / max(1, n)

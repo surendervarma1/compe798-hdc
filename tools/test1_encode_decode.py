@@ -1,7 +1,6 @@
 import numpy as np
-import pickle
 
-RAW_DIM = 10
+RAW_DIM = 10000
 NUM_VECTORS = 2
 SEED = 42
 
@@ -14,7 +13,7 @@ def next_power_of_two(n: int) -> int:
 
 
 def hadamard_row(n: int, row_index: int) -> np.ndarray:
-  
+    row_index = row_index + 1
     row = np.array([1], dtype=np.int8)
     bits = int(np.log2(n))
     for i in range(bits):
@@ -45,30 +44,25 @@ def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(a, b) / denom)
 
 
-def pad_to(v: np.ndarray, n: int) -> np.ndarray:
-    out = np.zeros(n, dtype=np.float64)
-    out[: v.size] = v
-    return out
-
 
 def main():
     hv_dim = next_power_of_two(RAW_DIM)
+    # print(hadamard_row(10, 0))
+    # input()
 
     rng = np.random.default_rng(SEED)
-    raw = rng.uniform(-1, 1, size=(NUM_VECTORS, RAW_DIM)).astype(np.float64)
-    vecs = np.stack([pad_to(raw[i], hv_dim) for i in range(NUM_VECTORS)], axis=0)
+    raw = rng.uniform(-1, 1, size=(NUM_VECTORS, hv_dim)).astype(np.float64)
+    # print()
+    vecs = np.sign( np.stack([raw[i] for i in range(NUM_VECTORS)], axis=0) )
+    print(vecs)
+    input()
 
     bundle = np.zeros(hv_dim, dtype=np.float64)
     for i in range(NUM_VECTORS):
         bundle += bind(vecs[i], i)
 
-    with open("replay_buffer.pkl", "wb") as f:
-        pickle.dump(
-            {"bundle": bundle, "num_vectors": NUM_VECTORS, "hv_dim": hv_dim, "raw_dim": RAW_DIM},
-            f,
-        )
 
-    print(f"RAW_DIM={RAW_DIM}, HV_DIM={hv_dim}, NUM_VECTORS={NUM_VECTORS}\n")
+    print(f"HV_DIM={hv_dim}, NUM_VECTORS={NUM_VECTORS}\n")
     print("Cosine Similarity (original vs recovered)")
   
     for i in range(NUM_VECTORS):
